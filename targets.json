@@ -1,0 +1,297 @@
+{
+  "baseUrl": "http://localhost:3001",
+  "format": "1",
+  "outDir": "screenshots",
+  "cookies": [
+    {
+      "name": "tf_session",
+      "value": "admin_session_token_1234567890abcdef1234567890abcdef",
+      "domain": "localhost",
+      "path": "/"
+    }
+  ],
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Layar Login",
+      "route": "/",
+      "role": "Public",
+      "isOverlay": true,
+      "waitForSelector": ".auth-screen"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Registrasi Akun",
+      "route": "/",
+      "role": "Public",
+      "isOverlay": true,
+      "evaluate": "document.querySelector('.auth-switch button')?.click();"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Lupa Password",
+      "route": "/",
+      "role": "Public",
+      "isOverlay": true,
+      "evaluate": "document.querySelector('.forgot-link')?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: Dashboard Ringkasan Workspace",
+      "route": "/",
+      "role": "Administrator",
+      "waitForSelector": ".overview-heading"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Aksi Dashboard: Modal Buat Tugas Baru",
+      "route": "/",
+      "role": "Administrator",
+      "isOverlay": true,
+      "evaluate": "document.querySelector('.intro-actions button.primary')?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: Projects (Katalog Proyek)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Projects'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Aksi Projects: Modal Buat Proyek Baru",
+      "route": "/",
+      "role": "Administrator",
+      "isOverlay": true,
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Projects'))?.click(); await new Promise(r => setTimeout(r, 150)); document.querySelector('.intro-actions button.primary')?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Proyek Website Redesign: Tab Board Kanban",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('.project-nav button')).find(b => b.textContent.includes('Website Redesign'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Board'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Proyek Website Redesign: Tab List Tugas",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('.project-nav button')).find(b => b.textContent.includes('Website Redesign'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('List'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Proyek Website Redesign: Tab Aktivitas",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('.project-nav button')).find(b => b.textContent.includes('Website Redesign'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Activity'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Proyek Website Redesign: Tab Anggota Proyek",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('.project-nav button')).find(b => b.textContent.includes('Website Redesign'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Members'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: My Tasks (Tab Ditugaskan ke Saya)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('My Tasks'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Assigned to me'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: My Tasks (Tab Semua Tugas Workspace)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('My Tasks'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('All workspace tasks'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: Team Members (Tab Anggota)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Team Members'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Members'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: Team Members (Tab Undangan)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Team Members'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Invitations'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Aksi Team: Modal Undang Anggota Baru",
+      "route": "/",
+      "role": "Administrator",
+      "isOverlay": true,
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Team Members'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.intro-actions button')).find(b => b.textContent.includes('Invite member'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu Sekunder: Performa Tim (Performance)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Team Members'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.intro-actions button')).find(b => b.textContent.includes('Performance'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu: Notifications (Notifikasi Workspace)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Notifications'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Menu Sekunder: Settings (Pengaturan Workspace & Profil)",
+      "route": "/",
+      "role": "Administrator",
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button, .sidebar-bottom button')).find(b => b.textContent.includes('Settings'))?.click();"
+    },
+    {
+      "module": "02-Administrator",
+      "name": "Aksi Workspace: Modal Buat Workspace Baru",
+      "route": "/",
+      "role": "Administrator",
+      "isOverlay": true,
+      "evaluate": "document.querySelector('.workspace-picker button')?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.workspace-menu button')).find(b => b.textContent.includes('Create workspace'))?.click();"
+    },
+    {
+      "module": "03-Project-Manager",
+      "name": "Menu: Dashboard PM (Sarah Wilson)",
+      "route": "/",
+      "role": "Project Manager",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "pm_session_token_1234567890abcdef1234567890abcdef1234",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".overview-heading"
+    },
+    {
+      "module": "03-Project-Manager",
+      "name": "Menu: Projects PM (Katalog Proyek)",
+      "route": "/",
+      "role": "Project Manager",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "pm_session_token_1234567890abcdef1234567890abcdef1234",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Projects'))?.click();"
+    },
+    {
+      "module": "03-Project-Manager",
+      "name": "Proyek Mobile App: Tab Board Kanban PM",
+      "route": "/",
+      "role": "Project Manager",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "pm_session_token_1234567890abcdef1234567890abcdef1234",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('.project-nav button')).find(b => b.textContent.includes('Mobile App'))?.click(); await new Promise(r => setTimeout(r, 150)); Array.from(document.querySelectorAll('.tabbar button')).find(b => b.textContent.includes('Board'))?.click();"
+    },
+    {
+      "module": "03-Project-Manager",
+      "name": "Menu: My Tasks PM (Tugas Ditugaskan ke PM)",
+      "route": "/",
+      "role": "Project Manager",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "pm_session_token_1234567890abcdef1234567890abcdef1234",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('My Tasks'))?.click();"
+    },
+    {
+      "module": "03-Project-Manager",
+      "name": "Menu: Team Members PM (Daftar Tim)",
+      "route": "/",
+      "role": "Project Manager",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "pm_session_token_1234567890abcdef1234567890abcdef1234",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Team Members'))?.click();"
+    },
+    {
+      "module": "04-Team-Member",
+      "name": "Menu: Dashboard Member (Alex Morgan)",
+      "route": "/",
+      "role": "Team Member",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "member_session_token_1234567890abcdef1234567890abcdef",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".overview-heading"
+    },
+    {
+      "module": "04-Team-Member",
+      "name": "Menu: My Tasks Member (Tugas Alex Morgan)",
+      "route": "/",
+      "role": "Team Member",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "member_session_token_1234567890abcdef1234567890abcdef",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('My Tasks'))?.click();"
+    },
+    {
+      "module": "04-Team-Member",
+      "name": "Proyek Website Redesign: Tab Board Member",
+      "route": "/",
+      "role": "Team Member",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "member_session_token_1234567890abcdef1234567890abcdef",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('.project-nav button')).find(b => b.textContent.includes('Website Redesign'))?.click();"
+    },
+    {
+      "module": "04-Team-Member",
+      "name": "Menu: Notifications Member (Notifikasi Alex Morgan)",
+      "route": "/",
+      "role": "Team Member",
+      "cookies": [
+        {
+          "name": "tf_session",
+          "value": "member_session_token_1234567890abcdef1234567890abcdef",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "Array.from(document.querySelectorAll('aside nav button')).find(b => b.textContent.includes('Notifications'))?.click();"
+    }
+  ]
+}

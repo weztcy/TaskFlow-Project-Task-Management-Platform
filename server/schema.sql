@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS users (id text PRIMARY KEY, email text UNIQUE NOT NULL, password_hash text NOT NULL, profile jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (token_hash text PRIMARY KEY, user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at timestamptz NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON sessions(expires_at);
+CREATE TABLE IF NOT EXISTS workspaces (id text PRIMARY KEY, name text NOT NULL, description text NOT NULL DEFAULT '', version integer NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS workspace_members (workspace_id text NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE, role text NOT NULL CHECK(role IN ('Administrator','Project Manager','Team Member')), PRIMARY KEY(workspace_id,user_id));
+CREATE TABLE IF NOT EXISTS projects (id text PRIMARY KEY, workspace_id text NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, data jsonb NOT NULL);
+CREATE INDEX IF NOT EXISTS projects_workspace_idx ON projects(workspace_id);
+CREATE TABLE IF NOT EXISTS project_members (project_id text NOT NULL REFERENCES projects(id) ON DELETE CASCADE, user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(project_id,user_id));
+CREATE TABLE IF NOT EXISTS tasks (id text PRIMARY KEY, project_id text NOT NULL REFERENCES projects(id) ON DELETE CASCADE, assignee text REFERENCES users(id), data jsonb NOT NULL);
+CREATE INDEX IF NOT EXISTS tasks_project_idx ON tasks(project_id);
+CREATE INDEX IF NOT EXISTS tasks_assignee_idx ON tasks(assignee);
+CREATE TABLE IF NOT EXISTS invitations (id text PRIMARY KEY, workspace_id text NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, email text NOT NULL, role text NOT NULL, status text NOT NULL DEFAULT 'Pending', token_hash text UNIQUE, expires_at timestamptz NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS one_pending_invite ON invitations(workspace_id,email) WHERE status='Pending';
+CREATE TABLE IF NOT EXISTS activities (id text PRIMARY KEY, workspace_id text NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, user_id text REFERENCES users(id) ON DELETE SET NULL, task_id text REFERENCES tasks(id) ON DELETE SET NULL, text text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS activities_workspace_idx ON activities(workspace_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS activity_reads (activity_id text NOT NULL REFERENCES activities(id) ON DELETE CASCADE, user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(activity_id,user_id));
+CREATE TABLE IF NOT EXISTS reset_tokens (token_hash text PRIMARY KEY,user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at timestamptz NOT NULL);
+CREATE TABLE IF NOT EXISTS attachments (id text PRIMARY KEY, task_id text NOT NULL REFERENCES tasks(id) ON DELETE CASCADE, user_id text REFERENCES users(id), name text NOT NULL, mime text NOT NULL, size integer NOT NULL, storage_key text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());

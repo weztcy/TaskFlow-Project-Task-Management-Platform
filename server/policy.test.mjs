@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import { authorizeWorkspace } from './policy.mjs';
+const base=()=>({name:'Studio',description:'',people:[{id:'admin',role:'Administrator'},{id:'member',role:'Team Member'}],projects:[{id:'p',members:['admin','member']}],tasks:[{id:'t',projectId:'p',assignee:'member',title:'Task',status:'To Do',priority:'Medium',comments:[],subtasks:[]}],invitations:[]});
+test('assignee may complete a task',()=>{const a=base(),b=structuredClone(a);b.tasks[0].status='Completed';assert.equal(authorizeWorkspace(a,b,'member','Team Member'),true);});
+test('member cannot escalate their role',()=>{const a=base(),b=structuredClone(a);b.people[1].role='Administrator';assert.throws(()=>authorizeWorkspace(a,b,'member','Team Member'),/administrator/);});
+test('member cannot delete tasks',()=>{const a=base(),b=structuredClone(a);b.tasks=[];assert.throws(()=>authorizeWorkspace(a,b,'member','Team Member'),/delete tasks/);});
+test('assignee must be in project',()=>{const a=base(),b=structuredClone(a);b.tasks[0].assignee='outsider';assert.throws(()=>authorizeWorkspace(a,b,'admin','Administrator'),/project member/);});
+test('workspace retains an administrator',()=>{const a=base(),b=structuredClone(a);b.people[0].role='Team Member';assert.throws(()=>authorizeWorkspace(a,b,'admin','Administrator'),/at least one/);});
+test('member cannot change another task status',()=>{const a=base();a.tasks[0].assignee='admin';const b=structuredClone(a);b.tasks[0].status='Completed';assert.throws(()=>authorizeWorkspace(a,b,'member','Team Member'),/permission/);});
+test('member can comment on a project task',()=>{const a=base(),b=structuredClone(a);b.tasks[0].comments.push({id:'c',user:'member',body:'Ready'});assert.equal(authorizeWorkspace(a,b,'member','Team Member'),true);});
+test('comment author cannot be impersonated',()=>{const a=base(),b=structuredClone(a);b.tasks[0].comments.push({id:'c',user:'admin',body:'Impersonation'});assert.throws(()=>authorizeWorkspace(a,b,'member','Team Member'),/identity/);});
+test('project manager cannot invite an administrator',()=>{const a=base(),b=structuredClone(a);b.invitations.push({id:'i',role:'Administrator'});assert.throws(()=>authorizeWorkspace(a,b,'manager','Project Manager'),/administrators/);});
